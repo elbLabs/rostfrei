@@ -219,6 +219,11 @@ pnpm audit --audit-level low
 npm --prefix experiments/studio-adapters/mcp-apps audit --package-lock-only --audit-level low
 ```
 
+`.cargo/audit.toml` ignores RUSTSEC-2026-0620 (`curve25519-dalek` 4.1.3 via
+`async-nats` → `nkeys`): its AVX-512 backend is compiled only on nightly Rust, and
+the repository builds on the pinned stable toolchain. Remove the ignore when `nkeys`
+releases with `ed25519-dalek` 3 ([#166](https://github.com/elbLabs/rostfrei/issues/166)).
+
 The scoped minimatch override patches shadcn's `ts-morph` dependency chain
 (GHSA-g3hv-75wg-m249). `@ts-morph/common` uses the supported `minimatch(path,
 pattern)` API; remove the override when shadcn adopts a patched dependency chain.
