@@ -217,7 +217,7 @@ checksum = "2af50177e190e07a26ab74f8b1efbfe2ef87da2116221318cb1c2e82baf7de06"
 
 [[package]]
 name = "bike-rental"
-version = "0.2.3"
+version = "0.2.4"
 dependencies = [
  "async-nats",
  "async-trait",
@@ -1706,7 +1706,7 @@ dependencies = [
 
 [[package]]
 name = "rostfrei"
-version = "0.2.3"
+version = "0.2.4"
 dependencies = [
  "async-trait",
  "rostfrei-core",
@@ -1731,7 +1731,7 @@ dependencies = [
 
 [[package]]
 name = "rostfrei-benchmarks"
-version = "0.2.3"
+version = "0.2.4"
 dependencies = [
  "async-nats",
  "async-trait",
@@ -1751,7 +1751,7 @@ dependencies = [
 
 [[package]]
 name = "rostfrei-core"
-version = "0.2.3"
+version = "0.2.4"
 dependencies = [
  "async-trait",
  "rostfrei-messaging-core",
@@ -1764,7 +1764,7 @@ dependencies = [
 
 [[package]]
 name = "rostfrei-domain"
-version = "0.2.3"
+version = "0.2.4"
 dependencies = [
  "rostfrei-domain-macros",
  "serde",
@@ -1774,7 +1774,7 @@ dependencies = [
 
 [[package]]
 name = "rostfrei-domain-macros"
-version = "0.2.3"
+version = "0.2.4"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -1783,7 +1783,7 @@ dependencies = [
 
 [[package]]
 name = "rostfrei-domain-runtime"
-version = "0.2.3"
+version = "0.2.4"
 dependencies = [
  "async-trait",
  "rostfrei-core",
@@ -1794,7 +1794,7 @@ dependencies = [
 
 [[package]]
 name = "rostfrei-fixtures"
-version = "0.2.3"
+version = "0.2.4"
 dependencies = [
  "async-trait",
  "rostfrei-core",
@@ -1807,7 +1807,7 @@ dependencies = [
 
 [[package]]
 name = "rostfrei-http"
-version = "0.2.3"
+version = "0.2.4"
 dependencies = [
  "async-trait",
  "axum",
@@ -1823,7 +1823,7 @@ dependencies = [
 
 [[package]]
 name = "rostfrei-macros"
-version = "0.2.3"
+version = "0.2.4"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -1834,7 +1834,7 @@ dependencies = [
 
 [[package]]
 name = "rostfrei-messaging-core"
-version = "0.2.3"
+version = "0.2.4"
 dependencies = [
  "async-trait",
  "serde",
@@ -1845,7 +1845,7 @@ dependencies = [
 
 [[package]]
 name = "rostfrei-nats"
-version = "0.2.3"
+version = "0.2.4"
 dependencies = [
  "async-nats",
  "async-trait",
@@ -1872,7 +1872,7 @@ dependencies = [
 
 [[package]]
 name = "rostfrei-registry"
-version = "0.2.3"
+version = "0.2.4"
 dependencies = [
  "async-trait",
  "rostfrei-core",
@@ -1884,7 +1884,7 @@ dependencies = [
 
 [[package]]
 name = "rostfrei-runtime"
-version = "0.2.3"
+version = "0.2.4"
 dependencies = [
  "async-trait",
  "rostfrei-core",
@@ -1903,7 +1903,7 @@ dependencies = [
 
 [[package]]
 name = "rostfrei-structure"
-version = "0.2.3"
+version = "0.2.4"
 dependencies = [
  "async-nats",
  "clap",
@@ -1927,7 +1927,7 @@ dependencies = [
 
 [[package]]
 name = "rostfrei-testing"
-version = "0.2.3"
+version = "0.2.4"
 dependencies = [
  "async-trait",
  "rostfrei-core",
@@ -1941,7 +1941,7 @@ dependencies = [
 
 [[package]]
 name = "rostfrei-tracer"
-version = "0.2.3"
+version = "0.2.4"
 dependencies = [
  "async-nats",
  "async-trait",
@@ -3099,7 +3099,7 @@ dependencies = [
 
 [[package]]
 name = "xtask"
-version = "0.2.3"
+version = "0.2.4"
 dependencies = [
  "anyhow",
  "clap",

@@ -4,12 +4,25 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [0.2.4] - 2026-11-30
+
+### Added
+
 - `cargo rostfrei new` generates a registry-pinned 0.2.3 application with
   release-matched Agent Skills (`--no-skills` to skip) and a runnable rental
   command demonstrating durable replay on JetStream.
+- `cargo rostfrei store backup` and `cargo rostfrei store restore` save and
+  restore a fenced split command store (journal and results) natively, without
+  the NATS CLI or shell scripts.
 - Tracer Studio brings domain exploration, tests, commands and observation into
   one navigation. The Domain canvas shows declared ownership; Infrastructure and
   Read models show configured NATS sources, consumers, memory and storage budgets.
+
+### Changed
+
+- The bike-rental example covers reservations, sandbox payments, returns,
+  deposit refunds and workshop handoff; read-model guides, runnable examples and
+  fixtures use bike-rental scenarios throughout.
 
 ### Security
 
