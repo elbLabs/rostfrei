@@ -180,6 +180,13 @@ export async function checkInventory({ domainOnly = false, resourcesOnly = false
     const readCanvas = '[aria-label="Read models canvas"]'
     const inspectModel = (label) => clickVisible(page, `${readCanvas} button[aria-label="${label}"]`)
     await checkResourceCanvas(page, readCanvas)
+    // TEMP CI PROBE
+    await page.waitForSelector(`${readCanvas} [data-inventory-edge="declares-store"] path`).catch(e => console.log("PROBE attach failed", e.message))
+    await new Promise(r => setTimeout(r, 1500))
+    console.log("PROBE env", JSON.stringify(await page.evaluate(() => [window.innerWidth, window.innerHeight, devicePixelRatio, matchMedia("(width < 620px)").matches, navigator.userAgent])))
+    console.log("PROBE geom", JSON.stringify(await page.$$eval(`${readCanvas} [data-inventory-edge] path, ${readCanvas} .react-flow__node, ${readCanvas} .react-flow__viewport`, els => els.map(e => { const r = e.getBoundingClientRect(); const cs = getComputedStyle(e); return [e.tagName, e.getAttribute("class"), e.getAttribute("d") || e.getAttribute("data-id") || e.style.transform, Math.round(r.x), Math.round(r.y), Math.round(r.width*100)/100, Math.round(r.height*100)/100, cs.visibility, cs.display, cs.opacity] }))))
+    await import("node:fs").then(fs => fs.mkdirSync("artifacts/review", { recursive: true }))
+    await page.screenshot({ path: "artifacts/review/probe-read-models.png", fullPage: true })
     await page.waitForSelector(`${readCanvas} [data-inventory-edge="declares-store"] path`, { visible: true, timeout: 5_000 })
     assert.equal(await page.$$eval(`${readCanvas} [data-inventory-edge]`, edges => edges.length), 1, "Only explicit policy gets a link")
     assert.equal(await page.$(overlay), null)
