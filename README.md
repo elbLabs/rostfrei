@@ -23,15 +23,17 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-526578" alt="License: Apache-2.0"></a>
 </p>
 
-**Build reliable systems with your coding agent. Focus on the business rules that matter.**
+**Build one Rust application with a team of coding agents.**
 
 Event sourcing gives you a history you can replay, state you can reconstruct,
 and new views of the facts you've already recorded. rostfrei handles durable
 commands, atomic event transactions, messaging, and read models while your
 business rules stay in ordinary Rust.
 
-Work with your agent to turn those rules into features, run real behavioral tests,
-and inspect the results with Tracer. Build with evidence you can both check.
+When one agent changes pricing and another changes customer support, how do you
+know the desk still quotes the right amount? [Try the two-ticket exercise](docs/getting-started.mdx#try-two-changes-in-parallel).
+Give a fresh reviewer the combined checkout and the recorded booking and payment
+decisions, without either author's chat.
 
 ## Use the framework
 

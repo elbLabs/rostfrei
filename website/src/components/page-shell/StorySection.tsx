@@ -62,11 +62,16 @@ export function GettingStartedSection() {
       className="content-section"
     >
       <h2 id="start-title" className="section-heading">
-        Explore with your agent
+        The booking said €122. The desk guide said €125.
       </h2>
       <p className="section-intro">
-        Copy this prompt to run the bike-rental example and inspect a successful
-        rental and a rejection, one step at a time.
+        In a rental trial, one agent changed pricing while another built a desk
+        lookup. Both patches merged and 40 Rust tests passed. A fresh reviewer
+        checked what the sandbox approved against what staff were told to quote
+        and held the pilot until the guide and its check agreed.
+      </p>
+      <p className="section-intro">
+        To see the records behind a rental decision, start with this guided tour:
       </p>
       <AgentPrompt />
       <Link
