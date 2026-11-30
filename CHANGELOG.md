@@ -7,6 +7,9 @@ All notable changes to this project are documented in this file.
 - `cargo rostfrei new` generates a registry-pinned 0.2.3 application with
   release-matched Agent Skills (`--no-skills` to skip) and a runnable rental
   command demonstrating durable replay on JetStream.
+- Tracer Studio brings domain exploration, tests, commands and observation into
+  one navigation. The Domain canvas shows declared ownership; Infrastructure and
+  Read models show configured NATS sources, consumers, memory and storage budgets.
 
 ### Security
 
