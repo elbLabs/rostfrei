@@ -39,13 +39,13 @@ One dependency, with the adapters you need:
 
 ```toml
 [dependencies]
-rostfrei = { version = "0.2.3", features = ["nats", "tracer"] }
+rostfrei = { version = "0.2.4", features = ["nats", "tracer"] }
 ```
 
 Install the development CLI separately:
 
 ```sh
-cargo install --locked --version 0.2.3 rostfrei-structure
+cargo install --locked --version 0.2.4 rostfrei-structure
 ```
 
 See [framework setup](docs/getting-started.mdx#one-framework-dependency) for

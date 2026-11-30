@@ -28,12 +28,12 @@ bike-rental runtime or register bicycle fixtures.
 
 rostfrei is a Cargo library dependency. Install its setup CLI separately; adding
 the library, building it or starting an application does not install skills.
-Install the 0.2.3 CLI from crates.io with Rust 1.98+, Cargo and a native linker.
+Install the 0.2.4 CLI from crates.io with Rust 1.98+, Cargo and a native linker.
 Git dependencies also need Git and source access. Consumer setup and execution
 need no Python.
 
 ```sh
-cargo install --locked --version 0.2.3 rostfrei-structure
+cargo install --locked --version 0.2.4 rostfrei-structure
 # Inside your application, with its dependency resolved in Cargo.lock:
 cargo rostfrei skills install
 # After deliberately upgrading the application's dependency and Cargo.lock:
@@ -41,7 +41,7 @@ cargo rostfrei skills update
 ```
 
 The equivalent Git installation uses
-`cargo install --locked --git https://github.com/elbLabs/rostfrei --tag v0.2.3 rostfrei-structure`.
+`cargo install --locked --git https://github.com/elbLabs/rostfrei --tag v0.2.4 rostfrei-structure`.
 Use the CLI/kit matching the application's actual locked framework revision;
 the earlier 0.1.0 Git release and its kit retain their original identities.
 
@@ -66,7 +66,7 @@ adopted only when complete and byte-identical; otherwise install elsewhere and m
 The updated generator installs the starter's release-matched skills before creating
 the destination. With `cargo rostfrei new --no-skills PATH`, you can generate
 without downloading a tool; later run `cargo check` and `cargo rostfrei skills install`.
-The already published 0.2.3 CLI still generates its older, pre-skills starter.
+CLI 0.2.3 and earlier generate the older, pre-skills starter.
 
 ## Run an application behavior test
 

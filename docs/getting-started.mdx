@@ -40,10 +40,10 @@ Tracer and development test helpers:
 
 ```toml
 [dependencies]
-rostfrei = { version = "0.2.3", features = ["nats", "tracer"] }
+rostfrei = { version = "0.2.4", features = ["nats", "tracer"] }
 
 [dev-dependencies]
-rostfrei = { version = "0.2.3", features = ["testing"] }
+rostfrei = { version = "0.2.4", features = ["testing"] }
 ```
 
 Domain macros, typed buses, execution, read models, and in-memory adapters are
@@ -89,8 +89,8 @@ cargo run --example first_rental
 The example rents a bike, retries the same command, then reads the stored events:
 there should be exactly one. Run it again with the same broker to see the first
 command replay too. Use `docker compose down` when finished. See the
-[starter release pin](development.md#starter-dependency-contract); the published
-0.2.3 CLI predates this generator change.
+[starter release pin](development.md#starter-dependency-contract); CLI 0.2.3
+and earlier predate this generator change.
 
 ## Upgrading from 0.1
 
