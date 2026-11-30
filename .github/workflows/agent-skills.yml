@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: Install the repository Rust toolchain
         run: rustup show active-toolchain
       - uses: Swatinem/rust-cache@v2
@@ -49,13 +49,13 @@ jobs:
         run: cargo xtask test -- cargo xtask skills live --require-handler-simulation --output "$RUNNER_TEMP/skills-evidence"
       - name: Qualify fresh source CLI and matching application host through real NATS
         run: cargo xtask test -- cargo xtask skills live --source-checkout --require-handler-simulation --output "$RUNNER_TEMP/skills-source-evidence"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: agent-skills-live-evidence
           path: ${{ runner.temp }}/skills-evidence/
           if-no-files-found: ignore
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: agent-skills-source-evidence
