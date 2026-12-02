@@ -97,9 +97,11 @@ async function checkAgentPrompt(browser) {
         await clipboardPage.goto(`${origin}${base}`, { waitUntil: "domcontentloaded" })
         await clipboardPage.evaluate(() => navigator.clipboard.writeText("stale clipboard"))
         await page.bringToFront()
-        await page.keyboard.down("Control")
-        await page.keyboard.press("c")
-        await page.keyboard.up("Control")
+        const copyModifier = process.platform === "darwin" ? "Meta" : "Control"
+        await page.keyboard.down(copyModifier)
+        // CDP on macOS needs the native editing command for Cmd+C.
+        await page.keyboard.press("c", process.platform === "darwin" ? { commands: ["Copy"] } : {})
+        await page.keyboard.up(copyModifier)
         assert.equal(await page.evaluate(() => navigator.clipboard.readText()), expectedPrompt)
         await clipboardPage.close()
       }
@@ -368,7 +370,7 @@ try {
           assert.ok(await page.$('.site-header a[href="https://github.com/elbLabs/rostfrei"]'), `${label}: GitHub navigation`)
           assert.equal(await page.$eval(".site-rail", (element) => element.checkVisibility()), width > 760)
           if (route === "") {
-            assert.equal(await page.$eval("h1", (element) => element.textContent), "A batteries-included Rust framework for event-sourced applications.")
+            assert.equal(await page.$eval("h1", (element) => element.textContent), "Build one Rust application with a team of coding agents.")
           }
           await page.waitForFunction(
             (value) => document.documentElement.classList.contains(value),

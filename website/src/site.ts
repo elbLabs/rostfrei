@@ -5,7 +5,7 @@ export const site = {
   name: "rostfrei",
   title: "rostfrei: event-sourced applications in Rust",
   description:
-    "Build event-sourced Rust applications with domain declarations, durable commands, NATS adapters, read models, and Tracer runtime inspection.",
+    "Build one Rust application with a team of coding agents. Find the rule behind a decision and verify related changes against recorded outcomes with Rostfrei, an event-sourced Rust framework.",
   url: "https://elblabs.github.io/rostfrei/",
 }
 

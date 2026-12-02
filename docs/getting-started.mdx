@@ -2,6 +2,23 @@
 
 Use your coding agent to run the bike-rental example locally and inspect a successful rental and a rejection through Tracer.
 
+## Try two changes in parallel
+
+Can two people directing agents on the same app still tell a rider what they owe? Start with the framework checkout and the [prerequisites](#prerequisites-and-connection). Run the [customer showcase](../examples/bike-rental/README.md#customer-showcase) from the repository root:
+
+```sh
+cargo xtask test -- cargo run --locked -p bike-rental --bin bike-rental-showcase
+```
+
+The starting example quotes €25 rent plus a €100 refundable deposit for an eight-hour booking. Keep the evidence directory printed by the runner. Give each person one ticket on a separate branch of that checkout:
+
+- **Pricing:** Lower the daily rental cap in the example's city tariff to €22. Keep the hourly rate and refundable deposit. Honour bookings already confirmed at the old price.
+- **Customer support:** Give the desk a runnable way to explain the amount for a particular booking from its saved records. Tell staff what was promised, what payment was requested, and what the sandbox approved. If a decision is missing, say what is unknown.
+
+Combine the changes. Give a fresh reviewer the checkout without either author's chat. Have them run the showcase and both teams' checks. For `booking-42`, compare the confirmed quote in `reservation.json` with the payment request in `collection.json`. Use its payment ID to check the stored decision in `payment.json`. Does the **desk's explanation** agree with those records? Sandbox approval does not establish bank settlement.
+
+A new eight-hour booking should now total **€122**. To test the old promise, confirm a booking at €25 rent, change the tariff, then collect that same booking: the total should still be **€125**. Two independent bookings at different prices do not test that promise. Notice what the reviewer could settle from the checkout, and what they still needed a person to explain.
+
 ## Explore with your agent
 
 Copy this prompt into an agent that can read files and run commands in your local checkout:
