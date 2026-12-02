@@ -24,15 +24,15 @@
   },
   "devDependencies": {
     "@rostfrei/ui": "file:../../../packages/ui",
-    "@modelcontextprotocol/inspector": "2.16.0",
-    "@types/node": "24.10.1",
-    "@types/react": "^19.2.0",
+    "@modelcontextprotocol/inspector": "2.17.0",
+    "@types/node": "26.6.11",
+    "@types/react": "^19.3.3",
     "@types/react-dom": "^19.2.0",
-    "esbuild": "0.25.12",
-    "mermaid": "12.3.0",
-    "puppeteer-core": "25.18.1",
-    "react": "19.2.6",
-    "react-dom": "19.2.6",
-    "typescript": "5.9.3"
+    "esbuild": "0.28.2",
+    "mermaid": "12.4.0",
+    "puppeteer-core": "25.19.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "7.0.2"
   }
 }
