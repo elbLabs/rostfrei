@@ -18,8 +18,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v6
-      - uses: pnpm/action-setup@v4
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
         with:
           version: 10.10.0
       - uses: actions/setup-node@v7
@@ -46,7 +46,7 @@ jobs:
           CHROME_BIN: /usr/bin/google-chrome
           MCP_TEST_STARTUP_TIMEOUT_MS: 30000
         run: npm run qualify
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: evidence-presentation
@@ -62,7 +62,7 @@ jobs:
       CARGO_PROFILE_TEST_DEBUG: 0
       CARGO_INCREMENTAL: 0
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: Install the repository Rust toolchain
         run: rustup show active-toolchain
       - uses: Swatinem/rust-cache@v2
@@ -76,7 +76,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: Install the repository Rust toolchain
         run: rustup show active-toolchain
       - uses: Swatinem/rust-cache@v2
@@ -128,8 +128,8 @@ jobs:
       run:
         working-directory: studio
     steps:
-      - uses: actions/checkout@v6
-      - uses: pnpm/action-setup@v4
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
         with:
           version: 10.10.0
       - uses: actions/setup-node@v7
@@ -163,7 +163,7 @@ jobs:
           pnpm inspect:ui --scene all --theme dark --out artifacts/inspect-dark
           pnpm inspect:ui --scene rejected --viewport 390x844 --theme light
           pnpm inspect:ui --scene long-payload --viewport 390x844 --theme light
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: studio-inspection
@@ -179,8 +179,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v6
-      - uses: pnpm/action-setup@v4
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
         with:
           version: 10.10.0
       - uses: actions/setup-node@v7
@@ -202,7 +202,7 @@ jobs:
         env:
           VITE_BASE_PATH: /rostfrei/
         run: pnpm test:website
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: website-inspection
