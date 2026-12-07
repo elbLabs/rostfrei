@@ -17,7 +17,7 @@
   "dependencies": {
     "@rostfrei/ui": "workspace:*",
     "@tailwindcss/vite": "^4.3.5",
-    "@xyflow/react": "^12.11.6",
+    "@xyflow/react": "^13.0.3",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "lucide-react": "^1.39.0",
@@ -42,7 +42,7 @@
     "prettier": "^3.8.3",
     "prettier-plugin-tailwindcss": "^0.8.0",
     "puppeteer-core": "^25.18.1",
-    "typescript": "~6",
+    "typescript": "~7",
     "typescript-eslint": "^8",
     "vite": "^8.3.8"
   }
