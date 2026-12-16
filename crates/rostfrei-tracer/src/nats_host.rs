@@ -20,7 +20,7 @@ use crate::{
 use async_trait::async_trait;
 use rostfrei_fixtures::{Fixture, FixtureApplyReport, FixtureEventSet};
 use rostfrei_messaging_core::{
-    BoundedContext, CommandAddress, ConsumerConfig, IntegrationEventAddress,
+    BoundedContext, BoundedContextName, CommandAddress, ConsumerConfig, IntegrationEventAddress,
     MessageConsumerFactory, MessageHandler, RetryDelay, TrafficScope,
 };
 use rostfrei_nats::{
@@ -34,6 +34,7 @@ use rostfrei_runtime::{
     IntegrationMessageAdapter,
 };
 use std::{
+    collections::HashSet,
     sync::{
         Arc,
         atomic::{AtomicBool, Ordering},
@@ -72,6 +73,14 @@ pub enum NatsHostError {
     Observation(#[from] crate::ObservationError),
     #[error(transparent)]
     Io(#[from] std::io::Error),
+    #[error(
+        "duplicate integration subscription for `{address}` in bounded context `{context}`; \
+         register only one handler or command mapper per event address"
+    )]
+    DuplicateIntegrationSubscription {
+        context: BoundedContextName,
+        address: IntegrationEventAddress,
+    },
     #[error("{0}")]
     Configuration(String),
     #[error("owned worker stopped: {0}")]
@@ -133,6 +142,15 @@ impl NatsRuntimeConfig {
                 "runtime resources must belong to its application, scope and context".into(),
             ));
         }
+        let mut addresses = HashSet::with_capacity(self.integrations.len());
+        for subscription in &self.integrations {
+            if !addresses.insert(subscription.address()) {
+                return Err(NatsHostError::DuplicateIntegrationSubscription {
+                    context: self.context.name().clone(),
+                    address: subscription.address().clone(),
+                });
+            }
+        }
         Ok(())
     }
 
@@ -175,16 +193,6 @@ impl NatsRuntimeConfig {
         let mut integrations = Vec::new();
         for binding in &bindings.integration_handlers {
             let address = binding.address(&context)?;
-            // The durable is derived from the address alone; competing handlers
-            // on it would each quarantine the deliveries meant for the other.
-            if integrations
-                .iter()
-                .any(|c: &ConsumerConfig<IntegrationEventAddress>| c.address() == &address)
-            {
-                return Err(NatsHostError::Configuration(format!(
-                    "multiple integration handlers use the same address `{address}`"
-                )));
-            }
             let purpose = if address.context() == context.name().as_str() {
                 format!("{}-consumer", binding.name)
             } else {
@@ -209,7 +217,7 @@ impl NatsRuntimeConfig {
             Duration::from_secs(30),
             RetryDelay::new(Duration::from_secs(1))?,
         )?;
-        Ok(Self {
+        let config = Self {
             execution_profile: NatsExecutionProfile::TrustedCompatibility,
             context,
             messaging,
@@ -219,7 +227,9 @@ impl NatsRuntimeConfig {
             integration_retry_delay: RetryDelay::new(Duration::from_secs(1))?,
             domain_events,
             domain_events_required: !bindings.integration_mappings.is_empty(),
-        })
+        };
+        config.validate()?;
+        Ok(config)
     }
 
     pub async fn provision(&self, connection: &NatsConnection) -> Result<(), NatsHostError> {

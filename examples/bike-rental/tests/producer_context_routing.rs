@@ -9,7 +9,7 @@ rostfrei::install_macro_support!();
 use bike_rental::demo::{demo_fixture, demo_stream, seed_demo};
 use futures_util::{StreamExt as _, TryStreamExt as _};
 use rostfrei::messaging::{
-    DeliveryDisposition, IntegrationEventAddress, MessageDelivery, MessageHandler,
+    ConsumerConfig, DeliveryDisposition, IntegrationEventAddress, MessageDelivery, MessageHandler,
 };
 use rostfrei::nats::{NatsConnectionConfig, connect};
 use rostfrei::tracer::{
@@ -549,14 +549,15 @@ fn handlers_competing_for_one_integration_address_are_rejected_before_provisioni
     let mut repeated = tracer::bindings()?;
     repeated.register_integration_command::<ProducerChanged, _>(RentAfterChange);
     repeated.register_integration_command::<ProducerChanged, _>(RentAfterChange);
-    for (case, bindings, name) in [
-        ("versions", versions, ProducerChanged::EVENT_NAME),
-        (
-            "aliased",
-            aliased,
-            bike_rental::BICYCLE_RENTAL_STARTED_EVENT_NAME,
-        ),
-        ("repeated", repeated, ProducerChanged::EVENT_NAME),
+    let foreign = context
+        .application()
+        .bounded_context("producer")?
+        .integration_event_address(ProducerChanged::EVENT_NAME)?;
+    let local = context.integration_event_address(OwnRentalStarted::EVENT_NAME)?;
+    for (case, bindings, expected) in [
+        ("versions", versions, &foreign),
+        ("aliased", aliased, &local),
+        ("repeated", repeated, &foreign),
     ] {
         let error = NatsRuntimeConfig::new(context.clone(), &bindings, 1)
             .err()
@@ -564,7 +565,13 @@ fn handlers_competing_for_one_integration_address_are_rejected_before_provisioni
                 format!("{case}: one durable would split deliveries between handlers")
             })?;
         assert!(
-            matches!(&error, NatsHostError::Configuration(message) if message.contains(name)),
+            matches!(&error, NatsHostError::DuplicateIntegrationSubscription {
+                context: consumer, address
+            } if consumer == context.name() && address == expected),
+            "{case}: {error}"
+        );
+        assert!(
+            error.to_string().contains(expected.as_str()),
             "{case}: {error}"
         );
     }
@@ -572,5 +579,43 @@ fn handlers_competing_for_one_integration_address_are_rejected_before_provisioni
     distinct.register_integration_command::<ProducerChanged, _>(RentAfterChange);
     distinct.register_integration_handler::<OtherProducerChanged, _>(RecordIntegration(sender));
     NatsRuntimeConfig::new(context, &distinct, 1)?;
+    Ok(())
+}
+
+#[tokio::test]
+async fn manually_renaming_a_second_subscription_cannot_bypass_validation()
+-> Result<(), Box<dyn Error + Send + Sync>> {
+    let connection = connect(&NatsConnectionConfig::new(
+        "duplicate-subscription",
+        rostfrei::testing::integration::nats_url()?,
+    ))
+    .await?;
+    let context = ApplicationName::new(format!("routing-{}", uuid::Uuid::now_v7()))?
+        .test_bounded_context("bike-rental")?;
+    let mut config =
+        NatsRuntimeConfig::new(context.clone(), &tracer::bindings()?, 1)?.with_fresh_outcomes()?;
+    let expected = context.integration_event_address(OwnRentalStarted::EVENT_NAME)?;
+    config.integrations.push(ConsumerConfig::new(
+        context.consumer_name("renamed", 1)?,
+        context.durable_name("renamed", 1)?,
+        expected.clone(),
+        Duration::from_secs(45),
+        Duration::from_secs(30),
+        4,
+        5,
+    )?);
+    let result = config.provision(&connection).await;
+    let messaging = connection
+        .verify_application_messaging(&config.messaging)
+        .await;
+    connection.drain().await?;
+    assert!(matches!(
+        result,
+        Err(NatsHostError::DuplicateIntegrationSubscription { address, .. }) if address == expected
+    ));
+    assert!(matches!(
+        messaging,
+        Err(rostfrei::nats::NatsError::StreamNotFound)
+    ));
     Ok(())
 }

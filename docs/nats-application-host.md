@@ -246,9 +246,12 @@ subscriptions use a bounded hash of the canonical address as their purpose, so
 different producers with the same event name do not share a durable. Observation
 codecs are keyed by producer, event name and schema version as well.
 
-One address has one durable, so it takes exactly one integration handler.
-`NatsRuntimeConfig::new` rejects a second handler for the same address, including
-another schema version of the same contract or an explicitly declared own context.
+Register only one integration handler or command mapper per resolved event address
+in a consuming context. `NatsRuntimeConfig::new` returns
+`NatsHostError::DuplicateIntegrationSubscription` for a second registration.
+Changing the schema version or explicitly naming the default producer does not
+change the address. The host checks again before provisioning or connecting,
+even if you manually rename a durable.
 To accept several schemas, register one `MessageHandler<IntegrationEventAddress>`
 that decodes each of them (see [schema upgrades](messaging-upgrades.md#payload-schema-upgrades)).
 Typed version-aware decoding is tracked in [#111](https://github.com/elbLabs/rostfrei/issues/111).
